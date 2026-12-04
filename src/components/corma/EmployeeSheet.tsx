@@ -14,8 +14,8 @@ export function EmployeeSheet() {
         {p && (
           <>
             <SheetHeader>
-              <SheetTitle>{p.values.full_name}</SheetTitle>
-              <SheetDescription>{p.employee_id} · {p.values.email}</SheetDescription>
+              <SheetTitle>{p.values["full_name"]}</SheetTitle>
+              <SheetDescription>{p.employee_id} · {p.values["email"]}</SheetDescription>
             </SheetHeader>
             <div className="mt-4 space-y-2 px-4 pb-6">
               {RESOLVED_ATTRS.map((a) => {
@@ -35,7 +35,7 @@ export function EmployeeSheet() {
                       {(["workday", "google"] as const).map((sid) => (
                         <div key={sid} className="flex items-center gap-1.5 text-muted-foreground">
                           <SourceLogo id={sid} className="h-5 w-5" />
-                          {r.sources[sid].value === undefined ? <span className="italic">not mapped</span> : <Val v={r.sources[sid].raw} />}
+                          {r.sources[sid].value === undefined ? <span className="italic">not mapped</span> : <Val v={r.sources[sid].raw ?? ""} />}
                         </div>
                       ))}
                     </div>

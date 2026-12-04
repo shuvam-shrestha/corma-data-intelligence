@@ -72,7 +72,7 @@ export function buildCtx(state: AppState, mappings = state.mappings): Ctx {
     index[sid] = map;
   }
   const emailToName = new Map<string, string>();
-  for (const p of Object.values(state.profiles)) emailToName.set(p.values.email?.toLowerCase(), `${p.values.first_name} ${p.values.last_name}`);
+  for (const p of Object.values(state.profiles)) emailToName.set((p.values["email"] ?? "").toLowerCase(), `${p.values["first_name"]} ${p.values["last_name"]}`);
   return { state, mappings, index, idField, emailToName };
 }
 
@@ -96,7 +96,7 @@ export function sourceValue(ctx: Ctx, sid: SourceId, empId: string, attribute: s
   else if (a?.type === "person" && raw.includes("@")) v = ctx.emailToName.get(raw.toLowerCase()) ?? raw;
   const n = normalize(ctx.state, attribute, v);
   raw = raw ?? "";
-  return { raw, value: n.value, from: n.from };
+  return n.from ? { raw, value: n.value, from: n.from } : { raw, value: n.value };
 }
 
 export interface Resolution {

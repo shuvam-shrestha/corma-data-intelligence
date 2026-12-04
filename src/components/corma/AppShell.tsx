@@ -46,7 +46,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <Icon className="h-4 w-4 shrink-0" />
                 <span className="flex-1 truncate">{n.label}</span>
                 {"dot" in n && n.dot && <span title="Unsaved changes" className="h-2 w-2 rounded-full bg-warning" />}
-                {n.badge !== undefined && (
+                {"badge" in n && n.badge !== undefined && (
                   <span className={cn("rounded-full px-1.5 text-[11px] font-medium tabular-nums", "alert" in n && n.alert ? "bg-destructive text-destructive-foreground" : "bg-sidebar-border text-sidebar-accent-foreground")}>{n.badge}</span>
                 )}
               </Link>

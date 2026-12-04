@@ -97,4 +97,4 @@ export const Td = ({ children, className }: { children?: ReactNode; className?: 
 
 export const fmtTime = (iso: string | null) => (iso ? new Date(iso).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "Never");
 export const Empty = () => <span className="italic text-muted-foreground">empty</span>;
-export const Val = ({ v }: { v?: string }) => (v ? <span>{v}</span> : <Empty />);
+export const Val = ({ v }: { v?: string | undefined }) => (v ? <span>{v}</span> : <Empty />);
