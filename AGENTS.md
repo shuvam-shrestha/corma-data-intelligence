@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## TypeScript
+- tsconfig omits noUncheckedIndexedAccess, exactOptionalPropertyTypes and noPropertyAccessFromIndexSignature: the demo engine indexes seeded records heavily; `strict` stays on.
