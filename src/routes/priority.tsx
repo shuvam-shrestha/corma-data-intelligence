@@ -9,7 +9,14 @@ import type { EmptyBehaviour } from "@/lib/corma/types";
 import { ArrowLeftRight } from "lucide-react";
 
 export const Route = createFileRoute("/priority")({
-  head: () => ({ meta: [{ title: "Source Priority — Corma Data Intelligence" }, { name: "description", content: "Choose which system wins for each attribute." }] }),
+  head: () => ({ meta: [
+    { title: "Source Priority — Corma Data Intelligence" },
+    { name: "description", content: "Choose which system wins for each attribute." },
+    { property: "og:title", content: "Source Priority — Corma Data Intelligence" },
+    { property: "og:description", content: "Choose which system wins for each attribute." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   component: Screen,
 });
 

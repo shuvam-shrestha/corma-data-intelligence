@@ -60,6 +60,8 @@ export interface Profile {
   employee_id: string;
   values: Record<string, string>;
   manual: string[];
+  /** Attributes the administrator explicitly kept during review; later syncs must not overwrite them. */
+  protectedAttributes: string[];
 }
 
 export interface Alert {

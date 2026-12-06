@@ -110,7 +110,7 @@ function initialProfiles(): Record<string, Profile> {
     };
     const manual: string[] = [];
     if (r[0] === "EMP020") { values.job_title = "Machine Learning Specialist"; manual.push("job_title"); }
-    out[r[0]] = { employee_id: r[0], values, manual };
+    out[r[0]] = { employee_id: r[0], values, manual, protectedAttributes: [] };
   }
   return out;
 }

@@ -10,7 +10,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { ArrowRight, CheckCircle2, Circle } from "lucide-react";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Overview — Corma Data Intelligence" }, { name: "description", content: "Employee data health for Acme Technologies." }] }),
+  head: () => ({ meta: [
+    { title: "Overview — Corma Data Intelligence" },
+    { name: "description", content: "Employee data health for Acme Technologies." },
+    { property: "og:title", content: "Overview — Corma Data Intelligence" },
+    { property: "og:description", content: "Employee data health for Acme Technologies." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   component: Overview,
 });
 

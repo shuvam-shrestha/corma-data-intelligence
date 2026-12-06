@@ -7,7 +7,14 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Plug, RefreshCw } from "lucide-react";
 
 export const Route = createFileRoute("/sources")({
-  head: () => ({ meta: [{ title: "Connected Sources — Corma Data Intelligence" }, { name: "description", content: "Connect Workday and Google Workspace." }] }),
+  head: () => ({ meta: [
+    { title: "Connected Sources — Corma Data Intelligence" },
+    { name: "description", content: "Connect Workday and Google Workspace." },
+    { property: "og:title", content: "Connected Sources — Corma Data Intelligence" },
+    { property: "og:description", content: "Connect Workday and Google Workspace." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   component: Screen,
 });
 

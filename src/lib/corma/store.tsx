@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { NEW_VALUE_SCENARIO, SUGGESTED_GROUPS, seedState } from "./seed";
-import { incomingValues, pendingChanges, suggestMappings } from "./engine";
+import { applyConfiguration, incomingValues, suggestMappings } from "./engine";
 import type { AppState, Decision, EmptyBehaviour, FieldMapping, HistoryEntry, SourceId, ValueGroup } from "./types";
 
 const KEY = "corma-di-v1";
@@ -12,13 +12,15 @@ function log(s: AppState, action: string, description: string, affected = 0): Ap
   return { ...s, history: [e, ...s.history] };
 }
 
-function detectNewValues(s: AppState): AppState {
+function detectNewValues(s: AppState, previous: AppState): AppState {
   let next = s;
   for (const attribute of ["department", "location"]) {
     if (!s.groups.some((g) => g.attribute === attribute && g.status === "approved")) continue;
+    // Only values absent before this sync are new; existing ungrouped values are not fresh alerts.
+    const previouslySeen = new Set(incomingValues(previous, attribute).map((v) => v.value.toLowerCase()));
     const known = new Set(s.groups.filter((g) => g.attribute === attribute && g.status !== "rejected").flatMap((g) => g.values.map((v) => v.toLowerCase())));
     for (const iv of incomingValues(next, attribute)) {
-      if (known.has(iv.value.toLowerCase())) continue;
+      if (previouslySeen.has(iv.value.toLowerCase()) || known.has(iv.value.toLowerCase())) continue;
       if (next.alerts.some((a) => a.attribute === attribute && a.value === iv.value)) continue;
       next = {
         ...next,
@@ -62,7 +64,7 @@ function useStoreValue() {
         n = { ...n, records: { ...n.records, workday: n.records.workday.map((r) => NEW_VALUE_SCENARIO.employees.includes(r.employee_id) ? { ...r, department_name: NEW_VALUE_SCENARIO.value } : r) } };
       }
       n = log(n, "Sync completed", `${s.sources[sid].name} sync completed — ${s.records[sid].length} records refreshed.`, s.records[sid].length);
-      return detectNewValues(n);
+      return detectNewValues(n, s);
     }),
     setDraft: (draft: FieldMapping[] | null) => update((s) => ({ ...s, mappingDraft: draft })),
     saveDraft: (summary: string) => update((s) => {
@@ -102,32 +104,10 @@ function useStoreValue() {
       if (d) decisions[key] = d; else delete decisions[key];
       return { ...s, decisions };
     }),
-    applyChanges: () => {
-      let applied = 0;
-      update((s) => {
-        const changes = pendingChanges(s);
-        const profiles = structuredClone(s.profiles);
-        const touched = new Set<string>();
-        for (const c of changes) {
-          if (s.decisions[`${c.empId}:*`] === "exclude") continue;
-          const d = s.decisions[`${c.empId}:${c.attribute}`];
-          if (d === "keep" || d === "exclude" || (c.overwrite && d !== "apply")) continue;
-          profiles[c.empId].values[c.attribute] = c.value;
-          if (c.overwrite) profiles[c.empId].manual = profiles[c.empId].manual.filter((a) => a !== c.attribute);
-          if (c.attribute === "first_name" || c.attribute === "last_name") profiles[c.empId].values.full_name = `${profiles[c.empId].values.first_name} ${profiles[c.empId].values.last_name}`;
-          touched.add(c.empId); applied++;
-        }
-        // Kept values become manually maintained, so later syncs keep protecting them.
-        for (const [k, d] of Object.entries(s.decisions)) {
-          const [emp, attr] = k.split(":");
-          if (d === "keep" && attr !== "*" && profiles[emp] && !profiles[emp].manual.includes(attr)) profiles[emp].manual.push(attr);
-        }
-        let n: AppState = { ...s, profiles, decisions: {} };
-        n = log(n, "Configuration applied", `${applied} value(s) updated across ${touched.size} employee profile(s).`, touched.size);
-        return n;
-      });
-      return applied;
-    },
+    applyChanges: () => update((s) => {
+      const result = applyConfiguration(s);
+      return log(result.state, "Configuration applied", `${result.applied} value(s) updated across ${result.employees} employee profile(s).`, result.employees);
+    }),
     resolveAlert: (id: string, status: "resolved" | "ignored" | "deferred" | "open", resolution?: string) => update((s) => {
       const a = s.alerts.find((x) => x.id === id);
       if (!a) return s;

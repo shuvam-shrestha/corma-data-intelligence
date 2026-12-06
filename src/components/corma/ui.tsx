@@ -95,6 +95,7 @@ export function Meter({ value }: { value: number }) {
 export const Th = ({ children, className }: { children?: ReactNode; className?: string }) => <th className={cn("whitespace-nowrap px-4 py-2 text-left text-xs font-medium text-muted-foreground", className)}>{children}</th>;
 export const Td = ({ children, className }: { children?: ReactNode; className?: string }) => <td className={cn("px-4 py-2.5 align-middle text-sm", className)}>{children}</td>;
 
-export const fmtTime = (iso: string | null) => (iso ? new Date(iso).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "Never");
+// A fixed locale and timezone keep server-rendered and browser timestamps identical.
+export const fmtTime = (iso: string | null) => (iso ? new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" }) : "Never");
 export const Empty = () => <span className="italic text-muted-foreground">empty</span>;
 export const Val = ({ v }: { v?: string | undefined }) => (v ? <span>{v}</span> : <Empty />);

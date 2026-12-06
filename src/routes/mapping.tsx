@@ -11,7 +11,14 @@ import type { FieldMapping, MappingStatus } from "@/lib/corma/types";
 import { AlertTriangle, Check, X } from "lucide-react";
 
 export const Route = createFileRoute("/mapping")({
-  head: () => ({ meta: [{ title: "Field Mapping — Corma Data Intelligence" }, { name: "description", content: "Map source fields to Corma attributes." }] }),
+  head: () => ({ meta: [
+    { title: "Field Mapping — Corma Data Intelligence" },
+    { name: "description", content: "Map source fields to Corma attributes." },
+    { property: "og:title", content: "Field Mapping — Corma Data Intelligence" },
+    { property: "og:description", content: "Map source fields to Corma attributes." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   component: Screen,
 });
 

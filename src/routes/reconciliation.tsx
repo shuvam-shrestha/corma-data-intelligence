@@ -11,7 +11,14 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Check, X } from "lucide-react";
 
 export const Route = createFileRoute("/reconciliation")({
-  head: () => ({ meta: [{ title: "Value Reconciliation — Corma Data Intelligence" }, { name: "description", content: "Standardise department and location values." }] }),
+  head: () => ({ meta: [
+    { title: "Value Reconciliation — Corma Data Intelligence" },
+    { name: "description", content: "Standardise department and location values." },
+    { property: "og:title", content: "Value Reconciliation — Corma Data Intelligence" },
+    { property: "og:description", content: "Standardise department and location values." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   component: Screen,
 });
 

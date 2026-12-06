@@ -135,6 +135,9 @@ export function resolve(ctx: Ctx, empId: string, attribute: string): Resolution 
       else { value = current; source = "existing"; reason = `${SOURCE_NAME[primary]} is empty — existing Corma value protected.`; }
     }
   }
+  if (s.profiles[empId]?.protectedAttributes?.includes(attribute) && value !== current) {
+    return { empId, attribute, current, value: current, source: "existing", reason: "This value was explicitly kept by an administrator and is protected from later syncs.", sources, overwrite: false, emptyIncoming };
+  }
   const overwrite = !!s.profiles[empId]?.manual.includes(attribute) && value !== current;
   return { empId, attribute, current, value, source, reason, sources, overwrite, emptyIncoming };
 }
@@ -150,6 +153,33 @@ export function pendingChanges(state: AppState, mappings = state.mappings): Reso
     if (r.value !== r.current) out.push(r);
   }
   return out;
+}
+
+/** Apply reviewed changes without mutating the prior state, so the same rules can be tested directly. */
+export function applyConfiguration(state: AppState): { state: AppState; applied: number; employees: number } {
+  const changes = pendingChanges(state);
+  const profiles = structuredClone(state.profiles);
+  const touched = new Set<string>();
+  let applied = 0;
+  for (const c of changes) {
+    if (state.decisions[`${c.empId}:*`] === "exclude") continue;
+    const decision = state.decisions[`${c.empId}:${c.attribute}`];
+    if (decision === "keep" || decision === "exclude" || (c.overwrite && decision !== "apply")) continue;
+    profiles[c.empId].values[c.attribute] = c.value;
+    if (c.overwrite) profiles[c.empId].manual = profiles[c.empId].manual.filter((a) => a !== c.attribute);
+    if (c.attribute === "first_name" || c.attribute === "last_name") profiles[c.empId].values["full_name"] = `${profiles[c.empId].values["first_name"]} ${profiles[c.empId].values["last_name"]}`;
+    touched.add(c.empId);
+    applied++;
+  }
+  // Kept values become manually maintained, so later syncs keep protecting them.
+  for (const [key, decision] of Object.entries(state.decisions)) {
+    const [emp, attribute] = key.split(":");
+    if (decision === "keep" && attribute !== "*" && profiles[emp]) {
+      if (!profiles[emp].manual.includes(attribute)) profiles[emp].manual.push(attribute);
+      profiles[emp].protectedAttributes = [...new Set([...(profiles[emp].protectedAttributes ?? []), attribute])];
+    }
+  }
+  return { state: { ...state, profiles, decisions: {} }, applied, employees: touched.size };
 }
 
 export interface Conflict { empId: string; attribute: string; workday: string; google: string; resolved: Resolution }
