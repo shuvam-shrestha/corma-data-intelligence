@@ -1,24 +1,50 @@
 # Corma Data Intelligence
 
-Build the attached Corma Data Intelligence PRD (CORMA DATA INTELLIGENCE.md) for me with the credits available.
+**Turning fragmented employee data into consistent, reliable employee profiles.**
 
-This project was built with [Lovable](https://lovable.dev).
+Corma Data Intelligence is an interactive product prototype built with Lovable as part of a product design case study. It explores how administrators can manage, standardise and validate inbound employee data from multiple HRIS and Identity Provider systems before it reaches Corma.
 
-## Build with Lovable
+## Problem
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/f5d27cca-8fe0-47a6-8937-6699ca7e641c).
+Employee data from different systems often contains inconsistent field names, values and formats. Conflicting information, missing attributes and unintended overwrites can lead to unreliable employee profiles and downstream workflow issues.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+## Proposed Solution
 
-## Development
+A centralised data management experience that gives administrators greater control over how incoming employee data is interpreted.
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+### Key Features
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+1. **Data Quality Dashboard** – Monitor profile completeness, inconsistencies and data issues.
+2. **Field Mapping Studio** – Map external source fields to Corma employee attributes.
+3. **Value Reconciliation Engine** – Standardise inconsistent values and group equivalent entries.
+4. **Source Priority Management** – Define which connected source takes precedence for individual attributes.
+5. **Data Validation & Impact Preview** – Review employee-level changes and potential overwrites before applying them.
+6. **Monitoring & Alerting** – Detect newly appearing values and manage ongoing data-quality exceptions.
+
+## Demonstration Scenario
+
+The prototype uses a fictional company, Acme Technologies, with 20 employee records and two simulated integrations:
+
+- **Workday:** Human Resources Information System (HRIS).
+- **Google Workspace:** Identity Provider (IdP).
+
+The same employee dataset is used throughout the workflow to demonstrate source mapping, value reconciliation, conflict resolution, change approval and ongoing monitoring.
+
+## Technology
+
+- Lovable – AI-assisted application development
+- React and TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Lucide Icons
+
+## Scope & Limitations
+
+This is a functional demonstration prototype using simulated Workday and Google Workspace data. It does not connect to live enterprise systems or perform actual employee data synchronisation.
+
+The focus is on inbound data management: source systems → Corma employee profiles.
+
+## Product Objective
+
+Demonstrate how intelligent mapping, value standardisation, source prioritisation and transparent change management can improve employee data quality while reducing administrative effort.
+
